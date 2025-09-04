@@ -7,6 +7,26 @@ mod echo {
     }
 }
 
+mod ls {
+    use std::fs;
+
+    pub fn run(args: &[&str]) {
+        let path = if args.is_empty() { "." } else { args[0] };
+
+        match fs::read_dir(path) {
+            Ok(entries) => {
+                for entry in entries {
+                    if let Ok(e) = entry {
+                        print!("{} ", e.file_name().to_string_lossy());
+                    }
+                }
+                println!("")
+            }
+            Err(e) => eprintln!("ls error: {}", e),
+        }
+    }
+}
+
 fn main() {
     loop {
         print!("> ");
@@ -29,6 +49,9 @@ fn main() {
             "echo" => {
                 // pass everything after the command to echo
                 echo::run(&parts[1..]);
+            }
+            "ls" => {
+                ls::run(&parts[1..]);
             }
             _ => {
                 println!("Not a valid command. Type 'exit' or 'quit' to quit the program.");
