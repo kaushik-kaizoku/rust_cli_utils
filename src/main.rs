@@ -27,6 +27,17 @@ mod ls {
     }
 }
 
+mod cat {
+    use std::fs;
+
+    pub fn run(args: &[&str]) {
+        let path = if args.is_empty() { "." } else { args[0] };
+
+        let contents = fs::read_to_string(path).expect("failed to read the file!");
+        println!("{contents}");
+    }
+}
+
 fn main() {
     loop {
         print!("> ");
@@ -52,6 +63,9 @@ fn main() {
             }
             "ls" => {
                 ls::run(&parts[1..]);
+            }
+            "cat" => {
+                cat::run(&parts[1..]);
             }
             _ => {
                 println!("Not a valid command. Type 'exit' or 'quit' to quit the program.");
